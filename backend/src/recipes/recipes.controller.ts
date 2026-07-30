@@ -8,7 +8,6 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-
 import { CreateRecipeDto } from './dto/create-recipe.dto';
 import RecipeQueryDto from './dto/recipe-query.dto';
 import { RecipesService } from './services/recipes.service';
@@ -33,22 +32,28 @@ export class RecipesController {
     return this.recipesService.findAll(query);
   }
 
-  @Get(':id')
-  findOne(@Param('id') idOrSlug: string) {
-    return this.recipesService.findOne(idOrSlug);
+  @Get('latest')
+  getLatest(@Query('limit') limit?: number) {
+    return this.recipesService.getLatest(limit ? +limit : 10);
   }
 
-  //   @Patch(':id')
-  //   update(
-  //     @Param('id') id: string,
-  //     @Body() updateRecipeDto: UpdateRecipeDto,
-  //     @Req() req: AuthenticatedRequest,
-  //   ) {
-  //     return this.recipesService.update(id, updateRecipeDto, req.user.sub);
-  //   }
+  @Get('popular')
+  getPopular(@Query('limit') limit?: number) {
+    return this.recipesService.getPopular(limit ? +limit : 10);
+  }
 
-  //   @Delete(':id')
-  //   remove(@Param('id') id: string, @Req() req: AuthenticatedRequest) {
-  //     return this.recipesService.remove(id, req.user.sub);
-  //   }
+  @Get('trending')
+  getTrending(@Query('limit') limit?: number) {
+    return this.recipesService.getTrending(limit ? +limit : 10);
+  }
+
+  @Get(':slug/related')
+  getRelated(@Param('slug') slug: string, @Query('limit') limit?: number) {
+    return this.recipesService.getRelated(slug, limit ? +limit : 5);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') idOrSlug: string) {
+    return this.recipesService.findOne(idOrSlug, true);
+  }
 }

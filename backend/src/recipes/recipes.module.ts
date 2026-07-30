@@ -26,10 +26,10 @@ import { TokenModule } from 'src/token/token.module';
   providers: [
     RecipesService,
     RecipesCategoryService,
-    RecipesCategoryService,
     RecipesIngredientService,
     RecipesStepsService,
   ],
+  exports: [RecipesService],
   controllers: [RecipesController],
 })
 export class RecipesModule {}

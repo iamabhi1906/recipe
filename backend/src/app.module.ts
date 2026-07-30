@@ -15,6 +15,7 @@ import { RecipesModule } from './recipes/recipes.module';
 import { FavoritesModule } from './favorites/favorites.module';
 import { CategoriesModule } from './categories/categories.module';
 import { IngredientsModule } from './ingredients/ingredients.module';
+import { UploadsModule } from './uploads/uploads.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { IngredientsModule } from './ingredients/ingredients.module';
     FavoritesModule,
     CategoriesModule,
     IngredientsModule,
+    UploadsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
