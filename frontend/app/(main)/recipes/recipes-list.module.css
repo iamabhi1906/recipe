@@ -1,0 +1,31 @@
+.header {
+  margin-bottom: calc(var(--mui-spacing) * 4);
+}
+
+.filterPaper {
+  background-color: var(--mui-palette-background-paper);
+  border-radius: var(--mui-shape-borderRadius);
+  border: 1px solid var(--mui-palette-divider);
+  padding: calc(var(--mui-spacing) * 3);
+  margin-bottom: calc(var(--mui-spacing) * 4);
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: calc(var(--mui-spacing) * 2);
+  align-items: center;
+}
+
+.recipesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: calc(var(--mui-spacing) * 3);
+  margin-bottom: calc(var(--mui-spacing) * 4);
+}
+
+.paginationContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(var(--mui-spacing) * 4);
+}

@@ -1,0 +1,29 @@
+.card {
+  background-color: var(--mui-palette-background-paper);
+  border-radius: var(--mui-shape-borderRadius);
+  border: 1px solid var(--mui-palette-divider);
+  padding: calc(var(--mui-spacing) * 2);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--mui-spacing) * 2);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--mui-shadows-2);
+  }
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--mui-palette-action-hover);
+}
+
+.name {
+  font-weight: 600;
+  color: var(--mui-palette-text-primary);
+}

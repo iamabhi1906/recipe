@@ -1,0 +1,12 @@
+.header {
+  margin-bottom: calc(var(--mui-spacing) * 4);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--mui-spacing) * 1.5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: calc(var(--mui-spacing) * 3);
+}

@@ -239,7 +239,7 @@ export class RecipesService {
 
   async findOne(idOrSlug: string, incrementView = false) {
     const recipe = await this.recipeRepository.findOne({
-      where: [{ id: idOrSlug }, { slug: idOrSlug }],
+      where: { slug: idOrSlug },
       relations: {
         user: true,
         categories: true,

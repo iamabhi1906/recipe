@@ -1,0 +1,51 @@
+.uploadContainer {
+  border: 2px dashed var(--mui-palette-divider);
+  border-radius: var(--mui-shape-borderRadius);
+  padding: calc(var(--mui-spacing) * 3);
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--mui-palette-background-paper);
+  transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+  &:hover {
+    border-color: var(--mui-palette-primary-main);
+    background-color: var(--mui-palette-action-hover);
+  }
+}
+
+.uploadLabel {
+  font-weight: 500;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: calc(var(--mui-spacing) * 2);
+  margin-top: calc(var(--mui-spacing) * 2);
+}
+
+.previewCard {
+  position: relative;
+  height: 100px;
+  border-radius: var(--mui-shape-borderRadius);
+  overflow: hidden;
+  border: 1px solid var(--mui-palette-divider);
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deleteButton {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+
+  &:hover {
+    background-color: rgba(229, 57, 53, 0.9);
+  }
+}

@@ -1,0 +1,39 @@
+.authWrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--mui-palette-background-default);
+  padding: calc(var(--mui-spacing) * 3);
+}
+
+.authCard {
+  background-color: var(--mui-palette-background-paper);
+  border-radius: calc(var(--mui-shape-borderRadius) * 1.5);
+  border: 1px solid var(--mui-palette-divider);
+  padding: calc(var(--mui-spacing) * 5);
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--mui-shadows-3);
+}
+
+.logoGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--mui-spacing) * 1);
+  margin-bottom: calc(var(--mui-spacing) * 4);
+}
+
+.title {
+  font-weight: 800;
+}
+
+.link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footerText {
+  text-align: center;
+}

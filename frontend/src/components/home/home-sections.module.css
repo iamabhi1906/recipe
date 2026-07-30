@@ -1,0 +1,47 @@
+
+.heroTitle {
+  font-weight: 800;
+  margin-bottom: calc(var(--mui-spacing) * 2);
+}
+
+.heroSubtitle {
+  margin-bottom: calc(var(--mui-spacing) * 4);
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.searchBar {
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  gap: calc(var(--mui-spacing) * 1);
+  background-color: var(--mui-palette-background-paper);
+  border-radius: var(--mui-shape-borderRadius);
+  padding: calc(var(--mui-spacing) * 1);
+}
+
+.sectionBox {
+  margin-bottom: calc(var(--mui-spacing) * 6);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(var(--mui-spacing) * 3);
+}
+
+.headerGroup {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--mui-spacing) * 1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: calc(var(--mui-spacing) * 3);
+  margin-bottom: calc(var(--mui-spacing) * 6);
+}

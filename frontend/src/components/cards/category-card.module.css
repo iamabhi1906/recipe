@@ -1,0 +1,48 @@
+.card {
+  background-color: var(--mui-palette-background-paper);
+  border-radius: var(--mui-shape-borderRadius);
+  border: 1px solid var(--mui-palette-divider);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mui-shadows-4);
+  }
+}
+
+.imageBox {
+  width: 100%;
+  height: 140px;
+  background-color: var(--mui-palette-action-hover);
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  padding: calc(var(--mui-spacing) * 2);
+}
+
+.name {
+  font-weight: 700;
+  color: var(--mui-palette-text-primary);
+  margin-bottom: calc(var(--mui-spacing) * 0.5);
+}
+
+.description {
+  color: var(--mui-palette-text-secondary);
+  font-size: 0.8125rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

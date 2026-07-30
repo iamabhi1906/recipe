@@ -1,0 +1,17 @@
+.header {
+  margin-bottom: calc(var(--mui-spacing) * 4);
+}
+
+.subtitle {
+  margin-bottom: calc(var(--mui-spacing) * 3);
+}
+
+.searchInput {
+  max-width: 400px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: calc(var(--mui-spacing) * 3);
+}

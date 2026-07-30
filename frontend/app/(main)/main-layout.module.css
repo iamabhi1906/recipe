@@ -1,0 +1,14 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--mui-palette-background-default);
+}
+
+.mainContent {
+  flex-grow: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: calc(var(--mui-spacing) * 4) calc(var(--mui-spacing) * 3);
+}

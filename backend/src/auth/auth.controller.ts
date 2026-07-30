@@ -12,6 +12,8 @@ import {
 import { AuthService } from './auth.service';
 import { SignupDTO } from './dto/signup.dto';
 import { LoginDTO } from './dto/login.dto';
+import { VerifyOtpDTO } from '../email-verification/dto/verify-otp.dto';
+import { SendOtpDTO } from '../email-verification/dto/send-otp.dto';
 import { type Response, type Request } from 'express';
 import { type AuthenticatedRequest } from './interfaces/authenticated-request.interface';
 import { CookieService } from './cookie.service';
@@ -29,12 +31,12 @@ export class AuthController {
     const user = await this.authService.signup(signupDto);
     return {
       status: 'success',
-      message: 'User registered successfully',
+      message: 'User registered successfully. Please verify the OTP sent to your email.',
       user,
     };
   }
 
-  @Post('login')
+  @Post(['login', 'signin'])
   @HttpCode(200)
   async login(
     @Body() loginDto: LoginDTO,
@@ -50,6 +52,26 @@ export class AuthController {
       status: 'success',
       message: 'User logged in successfully',
       user,
+    };
+  }
+
+  @Post(['verify-otp', 'verify'])
+  @HttpCode(200)
+  async verifyOtp(@Body() verifyOtpDto: VerifyOtpDTO) {
+    await this.authService.verifyOtp(verifyOtpDto);
+    return {
+      status: 'success',
+      message: 'Email verified successfully',
+    };
+  }
+
+  @Post(['resend-otp', 'resend'])
+  @HttpCode(200)
+  async resendOtp(@Body() sendOtpDto: SendOtpDTO) {
+    await this.authService.resendOtp(sendOtpDto.email);
+    return {
+      status: 'success',
+      message: 'OTP resent successfully',
     };
   }
 
@@ -77,7 +99,7 @@ export class AuthController {
     };
   }
 
-  @Post('logout')
+  @Post(['logout', 'signout'])
   @HttpCode(204)
   logout(@Res({ passthrough: true }) response: Response) {
     this.cookieService.clearAuthCookies(response);

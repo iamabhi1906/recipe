@@ -18,6 +18,7 @@ export class CreateIngredientDto {
   description?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
+  @MinLength(3)
   image?: string;
 }

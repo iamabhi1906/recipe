@@ -16,7 +16,7 @@ export class IngredientsService {
   constructor(
     @InjectRepository(Ingredient)
     private readonly ingredientRepository: Repository<Ingredient>,
-  ) {}
+  ) { }
 
   async create(createIngredientDto: CreateIngredientDto) {
     const slug = slugify(createIngredientDto.name, {
@@ -37,19 +37,20 @@ export class IngredientsService {
 
   async findAll(query: IngredientQueryDto) {
     const { page = 1, limit = 10, search } = query;
-    const [ingredients, total] = await this.ingredientRepository.findAndCount({
-      where: search
-        ? {
-            name: ILike(`%${search}%`),
-            description: ILike(`%${search}%`),
-          }
-        : {},
-      order: {
-        name: 'ASC',
-      },
-      skip: (page - 1) * limit,
-      take: limit,
-    });
+    const queryBuilder = this.ingredientRepository
+      .createQueryBuilder('ingredient')
+      .orderBy('ingredient.name', 'ASC')
+      .skip((page - 1) * limit)
+      .take(limit);
+    if (search) {
+      queryBuilder.andWhere(
+        '(ingredient.name ILIKE :search OR ingredient.description ILIKE :search)',
+        {
+          search: `%${search}%`,
+        },
+      );
+    }
+    const [ingredients, total] = await queryBuilder.getManyAndCount();
     return {
       data: ingredients,
       meta: { page, limit, total },

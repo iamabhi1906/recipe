@@ -24,17 +24,14 @@ export class AuthService {
 
   async signup(signupDto: SignupDTO): Promise<User> {
     const existingUser = await this.usersService.findByEmail(signupDto.email);
-
     if (existingUser) {
       throw new ConflictException('User already exists');
     }
     const hashedPassword = await this.passwordService.hash(signupDto.password);
-
     const user = await this.usersService.create({
       ...signupDto,
       password: hashedPassword,
     });
-
     await this.emailVerificationService.sendVerificationOtp({
       email: user.email,
     });
@@ -50,6 +47,7 @@ export class AuthService {
     if (!user.isVerified) {
       throw new ForbiddenException('Email not verified');
     }
+    console.log(loginDto.password, user);
     const isPasswordValid = await this.passwordService.compare(
       loginDto.password,
       user.password,
@@ -84,5 +82,13 @@ export class AuthService {
       throw new UnauthorizedException('User not found');
     }
     return user;
+  }
+
+  async verifyOtp(verifyOtpDto: { email: string; otp: string }): Promise<void> {
+    await this.emailVerificationService.verifyOtp(verifyOtpDto);
+  }
+
+  async resendOtp(email: string): Promise<void> {
+    await this.emailVerificationService.resendOtp(email);
   }
 }
