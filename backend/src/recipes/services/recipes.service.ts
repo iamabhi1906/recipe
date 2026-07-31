@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Recipe } from '../entities/recipe.entity';
@@ -70,7 +71,7 @@ export class RecipesService {
       await this.recipeStepService.create(savedRecipe, step);
     }
 
-    return this.findOne(savedRecipe.id);
+    return this.findById(savedRecipe.id);
   }
 
   async findAll(query: RecipeQueryDto) {
@@ -78,7 +79,7 @@ export class RecipesService {
       page = 1,
       limit = 10,
       search,
-      categoryId,
+      categoryIds,
       ingredientId,
       maxPrepTime,
       maxCookTime,
@@ -86,7 +87,6 @@ export class RecipesService {
       userId,
       sort,
     } = query;
-
     const qb = this.recipeRepository
       .createQueryBuilder('recipe')
       .leftJoinAndSelect('recipe.user', 'user')
@@ -94,9 +94,7 @@ export class RecipesService {
       .leftJoinAndSelect('recipe.ingredients', 'recipeIngredient')
       .leftJoinAndSelect('recipeIngredient.ingredient', 'ingredient')
       .leftJoinAndSelect('recipe.steps', 'step');
-
     qb.where('recipe.isPublic = :isPublic', { isPublic: true });
-
     if (search) {
       qb.andWhere(
         '(recipe.title ILIKE :search OR recipe.description ILIKE :search)',
@@ -104,8 +102,9 @@ export class RecipesService {
       );
     }
 
-    if (categoryId) {
-      qb.andWhere('category.id = :categoryId', { categoryId });
+    if (categoryIds) {
+      console.log(categoryIds);
+      qb.andWhere('category.id IN (:...categoryIds)', { categoryIds });
     }
 
     if (ingredientId) {
@@ -237,9 +236,9 @@ export class RecipesService {
     return qb.getMany();
   }
 
-  async findOne(idOrSlug: string, incrementView = false) {
+  async findOne(slug: string, incrementView = false) {
     const recipe = await this.recipeRepository.findOne({
-      where: { slug: idOrSlug },
+      where: { slug: slug },
       relations: {
         user: true,
         categories: true,
@@ -247,16 +246,33 @@ export class RecipesService {
         steps: true,
       },
     });
-
     if (!recipe) {
       throw new NotFoundException('Recipe not found.');
     }
-
     if (incrementView) {
       await this.recipeRepository.increment({ id: recipe.id }, 'views', 1);
       recipe.views += 1;
     }
+    return recipe;
+  }
 
+  async findById(id: number, incrementView = false) {
+    const recipe = await this.recipeRepository.findOne({
+      where: { id },
+      relations: {
+        user: true,
+        categories: true,
+        ingredients: { ingredient: true },
+        steps: true,
+      },
+    });
+    if (!recipe) {
+      throw new NotFoundException('Recipe not found.');
+    }
+    if (incrementView) {
+      await this.recipeRepository.increment({ id: recipe.id }, 'views', 1);
+      recipe.views += 1;
+    }
     return recipe;
   }
 

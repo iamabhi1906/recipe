@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    env_file:
+      - ./.env.production.local
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - recipe-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    restart: always
+    env_file:
+      - ./.env.production.local
+      
+    ports:
+      - "8888:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - recipe-network
+
+  backend:
+    build:
+      context: .
+    container_name: recipe-backend
+    env_file:
+      - ./.env.production.local
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "5050:3000"
+
+    restart: always
+
+    volumes:
+      - ./public:/app/public
+
+    networks:
+      - recipe-network
+
+volumes:
+  postgres_data:
+    external: true
+    name: recipe_postgres_data
+
+  pgadmin_data:
+    external: true
+    name: recipe_pgadmin_data
+
+networks:
+  recipe-network:
+    external: true

@@ -27,7 +27,7 @@ export function ImageUploader({
   const [loading, setLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5050';
   const fullUrl = value
     ? (value.startsWith('http') ? value : `${API_URL}${value}`)
     : '';

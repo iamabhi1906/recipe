@@ -19,7 +19,7 @@ import { RecipeIngredient } from './recipe-ingredient.entity';
 @Entity('recipes')
 export class Recipe {
   @PrimaryGeneratedColumn()
-  id!: string;
+  id!: number;
 
   @Column({ length: 200 })
   title!: string;

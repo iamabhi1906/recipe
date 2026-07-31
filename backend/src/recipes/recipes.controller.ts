@@ -34,7 +34,7 @@ export class RecipesController {
 
   @Get('latest')
   getLatest(@Query('limit') limit?: number) {
-    return this.recipesService.getLatest(limit ? +limit : 10);
+    return this.recipesService.getLatest(limit ? limit : 10);
   }
 
   @Get('popular')

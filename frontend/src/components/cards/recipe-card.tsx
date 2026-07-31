@@ -28,7 +28,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     (state) => !!state.favorites.isFavoriteMap[recipe.id],
   );
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5050';
   const mainImage = recipe.images?.[0]
     ? (recipe.images[0].startsWith('http')
         ? recipe.images[0]

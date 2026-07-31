@@ -13,7 +13,7 @@ interface CategoryCardProps {
 
 export function CategoryCard({ category }: CategoryCardProps) {
   const router = useRouter();
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5050';
   const imgUrl = category.image
     ? (category.image.startsWith('http') ? category.image : `${API_URL}${category.image}`)
     : '/placeholder-category.jpg';

@@ -1,35 +1,51 @@
-import { apiClient } from './client';
+import { apiClient } from "./client";
 import {
   CreateRecipeDto,
   Recipe,
   RecipeQueryFilters,
-} from '@/src/features/recipes/recipe.types';
+} from "@/src/features/recipes/recipe.types";
 
 export const recipesApi = {
-  async getAll(params?: RecipeQueryFilters): Promise<{ data: Recipe[]; meta: { page: number; limit: number; total: number } }> {
-    const response = await apiClient.get<{ data: Recipe[]; meta: { page: number; limit: number; total: number } }>('/recipes', {
+  async getAll(
+    params?: RecipeQueryFilters,
+  ): Promise<{
+    data: Recipe[];
+    meta: { page: number; limit: number; total: number };
+  }> {
+    const response = await apiClient.get<{
+      data: Recipe[];
+      meta: { page: number; limit: number; total: number };
+    }>("/recipes", {
       params,
     });
     return response.data;
   },
 
   async getLatest(limit = 10): Promise<Recipe[]> {
-    const response = await apiClient.get<Recipe[]>('/recipes/latest', { params: { limit } });
+    const response = await apiClient.get<Recipe[]>("/recipes/latest", {
+      params: { limit },
+    });
     return response.data;
   },
 
   async getPopular(limit = 10): Promise<Recipe[]> {
-    const response = await apiClient.get<Recipe[]>('/recipes/popular', { params: { limit } });
+    const response = await apiClient.get<Recipe[]>("/recipes/popular", {
+      params: { limit },
+    });
     return response.data;
   },
 
   async getTrending(limit = 10): Promise<Recipe[]> {
-    const response = await apiClient.get<Recipe[]>('/recipes/trending', { params: { limit } });
+    const response = await apiClient.get<Recipe[]>("/recipes/trending", {
+      params: { limit },
+    });
     return response.data;
   },
 
   async getRelated(slug: string, limit = 5): Promise<Recipe[]> {
-    const response = await apiClient.get<Recipe[]>(`/recipes/${slug}/related`, { params: { limit } });
+    const response = await apiClient.get<Recipe[]>(`/recipes/${slug}/related`, {
+      params: { limit },
+    });
     return response.data;
   },
 
@@ -39,7 +55,7 @@ export const recipesApi = {
   },
 
   async create(data: CreateRecipeDto): Promise<Recipe> {
-    const response = await apiClient.post<Recipe>('/recipes', data);
+    const response = await apiClient.post<Recipe>("/recipes", data);
     return response.data;
   },
 };

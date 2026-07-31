@@ -1,6 +1,6 @@
-import { Category } from '../categories/category.types';
-import { Ingredient } from '../ingredients/ingredient.types';
-import { User } from '../auth/auth.types';
+import { Category } from "../categories/category.types";
+import { Ingredient } from "../ingredients/ingredient.types";
+import { User } from "../auth/auth.types";
 
 export interface RecipeStep {
   id?: string;
@@ -55,7 +55,7 @@ export interface CreateRecipeDto {
   prepTime: number;
   cookTime: number;
   servings: number;
-  categoryIds: string[];
+  categoryIds: number[];
   ingredients: CreateRecipeIngredientDto[];
   steps: CreateRecipeStepDto[];
 }
@@ -64,13 +64,13 @@ export interface RecipeQueryFilters {
   page?: number;
   limit?: number;
   search?: string;
-  categoryId?: string;
+  categoryIds?: string[];
   ingredientId?: string;
   userId?: string;
   maxPrepTime?: number;
   maxCookTime?: number;
   servings?: number;
-  sort?: 'latest' | 'oldest' | 'popular';
+  sort?: "latest" | "oldest" | "popular";
 }
 
 export interface RecipeState {

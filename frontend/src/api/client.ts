@@ -1,12 +1,17 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import qs from "qs";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5050';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050";
 
 export const apiClient = axios.create({
   baseURL: API_URL,
+  paramsSerializer: (params) =>
+    qs.stringify(params, {
+      arrayFormat: "repeat",
+    }),
   withCredentials: true,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -29,8 +34,8 @@ const processQueue = (error: AxiosError | null) => {
 
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('accessToken');
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("accessToken");
       if (token && config.headers) {
         config.headers.Authorization = `Bearer ${token}`;
       }
@@ -47,10 +52,16 @@ apiClient.interceptors.response.use(
       _retry?: boolean;
     };
 
-    const isAuthRequest = originalRequest?.url?.includes('/auth/') ||
-      originalRequest?.url?.includes('/token/refresh');
+    const isAuthRequest =
+      originalRequest?.url?.includes("/auth/") ||
+      originalRequest?.url?.includes("/token/refresh");
 
-    if (error.response?.status === 401 && originalRequest && !originalRequest._retry && !isAuthRequest) {
+    if (
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !isAuthRequest
+    ) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -63,19 +74,22 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const refreshToken = typeof window !== 'undefined' ? localStorage.getItem('refreshToken') : null;
+        const refreshToken =
+          typeof window !== "undefined"
+            ? localStorage.getItem("refreshToken")
+            : null;
         if (!refreshToken) {
-          throw new Error('No refresh token available');
+          throw new Error("No refresh token available");
         }
 
         const { data } = await axios.post(`${API_URL}/token/refresh`, {
           refreshToken,
         });
 
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('accessToken', data.accessToken);
+        if (typeof window !== "undefined") {
+          localStorage.setItem("accessToken", data.accessToken);
           if (data.refreshToken) {
-            localStorage.setItem('refreshToken', data.refreshToken);
+            localStorage.setItem("refreshToken", data.refreshToken);
           }
         }
 
@@ -83,10 +97,10 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError as AxiosError);
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem('accessToken');
-          localStorage.removeItem('refreshToken');
-          window.location.href = '/signin';
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("accessToken");
+          localStorage.removeItem("refreshToken");
+          window.location.href = "/signin";
         }
         return Promise.reject(refreshError);
       } finally {

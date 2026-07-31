@@ -1,8 +1,8 @@
-import React from 'react';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import RestaurantMenuIcon from '@mui/icons-material/RestaurantMenu';
-import styles from './app-footer.module.css';
+import React from "react";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
+import styles from "./app-footer.module.css";
 
 export function AppFooter() {
   return (
@@ -14,9 +14,6 @@ export function AppFooter() {
             Recipe
           </Typography>
         </Box>
-        <Typography variant="body2" className={styles.copyright}>
-          © {new Date().getFullYear()} Recipe. Craft culinary masterpieces with delight.
-        </Typography>
       </Box>
     </Box>
   );

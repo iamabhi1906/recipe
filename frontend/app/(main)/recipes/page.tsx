@@ -1,34 +1,39 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
-import MenuItem from '@mui/material/MenuItem';
-import Pagination from '@mui/material/Pagination';
-import Button from '@mui/material/Button';
-import SearchIcon from '@mui/icons-material/Search';
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import { useAppDispatch, useAppSelector } from '@/src/store/hooks';
-import { fetchRecipesThunk } from '@/src/features/recipes/recipe.action';
-import { fetchCategoriesThunk } from '@/src/features/categories/category.action';
-import styles from './recipes-list.module.css';
-import { RecipeCardSkeleton } from '@/src/components/skeletons/recipe-card-skeleton';
-import { RecipeCard } from '@/src/components/cards/recipe-card';
-import { EmptyState } from '@/src/components/common/empty-state';
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import TextField from "@mui/material/TextField";
+import MenuItem from "@mui/material/MenuItem";
+import Pagination from "@mui/material/Pagination";
+import Button from "@mui/material/Button";
+import SearchIcon from "@mui/icons-material/Search";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import { useAppDispatch, useAppSelector } from "@/src/store/hooks";
+import { fetchRecipesThunk } from "@/src/features/recipes/recipe.action";
+import { fetchCategoriesThunk } from "@/src/features/categories/category.action";
+import styles from "./recipes-list.module.css";
+import { RecipeCardSkeleton } from "@/src/components/skeletons/recipe-card-skeleton";
+import { RecipeCard } from "@/src/components/cards/recipe-card";
+import { EmptyState } from "@/src/components/common/empty-state";
+import { SelectChangeEvent } from "@mui/material/Select";
 
 export default function RecipesPage() {
   const searchParams = useSearchParams();
   const dispatch = useAppDispatch();
-  const { recipes, total, page, limit, loading } = useAppSelector((state) => state.recipes);
+  const { recipes, total, limit, loading } = useAppSelector(
+    (state) => state.recipes,
+  );
   const { categories } = useAppSelector((state) => state.categories);
 
-  const [search, setSearch] = useState(searchParams.get('search') || '');
-  const [categoryId, setCategoryId] = useState(searchParams.get('categoryId') || '');
-  const [ingredientId] = useState(searchParams.get('ingredientId') || '');
-  const [sort, setSort] = useState<'latest' | 'oldest' | 'popular'>(
-    (searchParams.get('sort') as any) || 'latest',
+  const [search, setSearch] = useState(searchParams.get("search") || "");
+  const [categoryIds, setCategoryIds] = useState<string[]>(
+    searchParams.getAll("categoryIds"),
+  );
+  const [ingredientId] = useState(searchParams.get("ingredientId") || "");
+  const [sort, setSort] = useState<"latest" | "oldest" | "popular">(
+    (searchParams.get("sort") as "latest" | "oldest" | "popular") || "latest",
   );
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -38,7 +43,7 @@ export default function RecipesPage() {
         page: p,
         limit: 9,
         search: search || undefined,
-        categoryId: categoryId || undefined,
+        categoryIds: categoryIds || undefined,
         ingredientId: ingredientId || undefined,
         sort,
       }),
@@ -48,7 +53,8 @@ export default function RecipesPage() {
   useEffect(() => {
     dispatch(fetchCategoriesThunk());
     loadRecipes(1);
-  }, [dispatch, categoryId, ingredientId, sort]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dispatch, categoryIds, ingredientId, sort]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,12 +76,17 @@ export default function RecipesPage() {
           Explore Recipes
         </Typography>
         <Typography variant="body1" color="textSecondary">
-          Find your next culinary adventure by searching titles, filtering by category, or sorting by popularity.
+          Find your next culinary adventure by searching titles, filtering by
+          category, or sorting by popularity.
         </Typography>
       </Box>
 
-      {/* Filter Control Bar */}
-      <Box component="form" onSubmit={handleSearchSubmit} className={styles.filterPaper}>
+      {/* filter control */}
+      <Box
+        component="form"
+        onSubmit={handleSearchSubmit}
+        className={styles.filterPaper}
+      >
         <Box className={styles.filterGrid}>
           <TextField
             placeholder="Search recipes..."
@@ -84,20 +95,31 @@ export default function RecipesPage() {
             size="small"
             slotProps={{
               input: {
-                startAdornment: <SearchIcon sx={{ color: 'text.secondary', mr: 1 }} />,
+                startAdornment: (
+                  <SearchIcon sx={{ color: "text.secondary", mr: 1 }} />
+                ),
               },
             }}
           />
           <TextField
             select
-            label="Category"
-            value={categoryId}
-            onChange={(e) => setCategoryId(e.target.value)}
-            size="small"
+            label="Categories"
+            value={categoryIds}
+            onChange={(e) =>
+              setCategoryIds(
+                typeof e.target.value === "string"
+                  ? e.target.value.split(",")
+                  : e.target.value,
+              )
+            }
+            slotProps={{
+              select: {
+                multiple: true,
+              },
+            }}
           >
-            <MenuItem value="">All Categories</MenuItem>
             {categories.map((cat) => (
-              <MenuItem key={cat.id} value={cat.id}>
+              <MenuItem key={cat.id} value={String(cat.id)}>
                 {cat.name}
               </MenuItem>
             ))}
@@ -107,7 +129,9 @@ export default function RecipesPage() {
             select
             label="Sort By"
             value={sort}
-            onChange={(e) => setSort(e.target.value as any)}
+            onChange={(e) =>
+              setSort(e.target.value as "latest" | "oldest" | "popular")
+            }
             size="small"
           >
             <MenuItem value="latest">Newest First</MenuItem>
@@ -115,13 +139,18 @@ export default function RecipesPage() {
             <MenuItem value="oldest">Oldest First</MenuItem>
           </TextField>
 
-          <Button variant="contained" color="primary" type="submit" startIcon={<FilterAltIcon />}>
+          <Button
+            variant="contained"
+            color="primary"
+            type="submit"
+            startIcon={<FilterAltIcon />}
+          >
             Apply Filters
           </Button>
         </Box>
       </Box>
 
-      {/* Recipes Grid */}
+      {/* recipes grid */}
       {loading ? (
         <Box className={styles.recipesGrid}>
           {Array.from({ length: 6 }).map((_, i) => (
@@ -152,9 +181,9 @@ export default function RecipesPage() {
           description="Try broadening your search query or removing active filters."
           actionLabel="Reset Filters"
           onAction={() => {
-            setSearch('');
-            setCategoryId('');
-            setSort('latest');
+            setSearch("");
+            setCategoryIds([]);
+            setSort("latest");
             loadRecipes(1);
           }}
         />

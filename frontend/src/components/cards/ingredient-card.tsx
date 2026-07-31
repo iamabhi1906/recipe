@@ -14,7 +14,7 @@ interface IngredientCardProps {
 
 export function IngredientCard({ ingredient }: IngredientCardProps) {
   const router = useRouter();
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5050';
   const imgUrl = ingredient.image
     ? (ingredient.image.startsWith('http') ? ingredient.image : `${API_URL}${ingredient.image}`)
     : undefined;

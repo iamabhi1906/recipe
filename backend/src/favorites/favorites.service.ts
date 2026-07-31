@@ -19,12 +19,11 @@ export class FavoritesService {
   ) {}
 
   async add(recipeId: string, userId: string): Promise<Favorite> {
-    const recipe = await this.recipesService.findOne(recipeId);
+    const recipe = await this.recipesService.findById(Number(recipeId));
     const user = await this.usersService.findById(userId);
     if (!user) {
       throw new NotFoundException('User not found.');
     }
-
     const existing = await this.favoriteRepository.findOne({
       where: {
         user: { id: userId },
@@ -44,10 +43,7 @@ export class FavoritesService {
     return this.favoriteRepository.save(favorite);
   }
 
-  async remove(
-    recipeId: string,
-    userId: string,
-  ): Promise<{ message: string }> {
+  async remove(recipeId: string, userId: string): Promise<{ message: string }> {
     const recipe = await this.recipesService.findOne(recipeId);
     const favorite = await this.favoriteRepository.findOne({
       where: {
