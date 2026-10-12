@@ -18,7 +18,7 @@ services:
     restart: always
     env_file:
       - ./.env.production.local
-      
+
     ports:
       - "8888:80"
     depends_on:
